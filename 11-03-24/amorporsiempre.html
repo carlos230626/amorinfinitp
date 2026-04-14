@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATALI MI ETERNO AMOR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --pasion: #ff0000;
+            --oro: #ffcc33;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #4a0000 0%, #000 100%);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Capa de estrellas fijas de fondo */
+        #stars-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .ui-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        /* CORAZÓN CENTRAL MEJORADO Y VISIBLE */
+        .main-heart {
+            position: relative;
+            width: clamp(280px, 80vw, 450px);
+            height: clamp(280px, 80vw, 450px);
+            background: rgba(200, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            /* Forma de corazón universal */
+            clip-path: polygon(50% 15%, 80% 0%, 100% 20%, 100% 50%, 50% 95%, 0% 50%, 0% 20%, 20% 0%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid var(--oro);
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+            pointer-events: auto;
+        }
+
+        .heart-content {
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 7vw, 4rem);
+            color: #fff;
+            margin: 0;
+            text-shadow: 0 0 15px var(--oro);
+        }
+
+        .date-text {
+            color: var(--oro);
+            letter-spacing: 5px;
+            font-weight: 700;
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .love-text {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* LLUVIA DE ELEMENTOS */
+        .drop {
+            position: absolute;
+            top: -250px;
+            z-index: 50;
+            pointer-events: all;
+            will-change: transform;
+        }
+
+        .photo-frame {
+            background: #fff;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border: 1px solid var(--oro);
+            transform: rotate(var(--r));
+        }
+
+        .photo-frame img {
+            width: 150px; height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .msg-bubble {
+            background: linear-gradient(45deg, #d00000, #ff4d4d);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--oro);
+            white-space: nowrap;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.2); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(var(--r)); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(calc(var(--r) * 2)); opacity: 0; }
+        }
+
+        .animate-drop {
+            animation: fall linear forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars-bg"></div>
+
+    <div class="ui-overlay">
+        <div class="main-heart">
+            <div class="heart-content">
+                <h1 class="names">Natali Suez</h1>
+                <div class="date-text">11 • 03 • 24</div>
+                <div class="love-text">Te amo 3 millones</div>
+                <p style="color:rgba(255,255,255,0.6); font-size: 0.7rem; margin-top: 15px;">Carlos Adrian J. V.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="rain-container"></div>
+
+    <script>
+        const rainContainer = document.getElementById('rain-container');
+        const starsBg = document.getElementById('stars-bg');
+
+        const phrases = [
+            "Te amo Natali ❤️", "Mi mujer hermosa 😍", "Eres mi vida 💖", 
+            "Siempre juntos 🥰", "Mi reina 👑", "Carlos & Natali 👨‍❤️‍👨",
+            "Mi niña hermosa 💝", "Me encantas 😊", "Eternamente tuyo ✨",
+            "Mi mundo entero 🌎", "Besitos mi amor 😘", "Te amo infinito ♾️",
+            "Princesa Suez 🌹", "Te amo 3 millones 💫"
+        ];
+
+        const photos = [
+            "img/amor.png", "img/amorr.png", "img/cielo.png", "img/corazon.png",
+            "img/mimujer.png", "img/miniña.png", "img/princesa.png", "img/vida.png"
+        ];
+
+        let pIdx = 0;
+        function getNextPhoto() {
+            const p = photos[pIdx];
+            pIdx = (pIdx + 1) % photos.length;
+            return p;
+        }
+
+        function createDrop() {
+            const el = document.createElement('div');
+            el.className = 'drop animate-drop';
+            
+            const randomType = Math.random();
+            const rot = (Math.random() * 30 - 15) + "deg";
+            el.style.setProperty('--r', rot);
+
+            if (randomType > 0.6) { // FOTOS
+                el.innerHTML = `
+                    <div class="photo-frame">
+                        <img src="${getNextPhoto()}" onerror="this.parentElement.style.display='none'">
+                    </div>`;
+            } else if (randomType > 0.25) { // MENSAJES
+                el.innerHTML = `<div class="msg-bubble">${phrases[Math.floor(Math.random()*phrases.length)]}</div>`;
+            } else { // CORAZONES
+                const hearts = ["❤️", "💖", "💝", "💕", "🌹", "✨"];
+                el.innerHTML = `<span style="font-size: 3rem; filter: drop-shadow(0 0 10px #ff0000);">${hearts[Math.floor(Math.random()*hearts.length)]}</span>`;
+            }
+
+            const duration = Math.random() * 4 + 7;
+            el.style.left = Math.random() * 90 + "vw";
+            el.style.animationDuration = duration + "s";
+            
+            rainContainer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+
+        // Crear estrellas de fondo
+        for(let i=0; i<60; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = '2px';
+            star.style.height = '2px';
+            star.style.background = '#fff';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.opacity = Math.random();
+            star.style.boxShadow = "0 0 5px #fff";
+            starsBg.appendChild(star);
+        }
+
+        // Iniciar lluvia
+        setInterval(createDrop, 800);
+    </script>
+    <script src="1.js"></script>
+    <audio id="miMusica" src="audio/audio.mp3" loop></audio>
+
+<script>
+    // Función para activar el audio
+    function iniciarMusica() {
+        const audio = document.getElementById('miMusica');
+        audio.play().catch(error => {
+            console.log("El navegador bloqueó el inicio automático, esperando interacción.");
+        });
+    }
+
+    // Escuchar un clic en cualquier parte del cuerpo para iniciar
+    document.body.addEventListener('click', () => {
+        iniciarMusica();
+    }, { once: true }); // 'once: true' asegura que solo se ejecute el primer clic
+</script>
+</body>
+</html>

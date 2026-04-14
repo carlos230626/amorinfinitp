@@ -1,0 +1,145 @@
+/* =========================================
+   ESTILOS PREMIUM: NATALI & CARLOS
+   ========================================= */
+
+:root {
+    --pasion-primaria: #ff0000;
+    --pasion-oscura: #4a0000;
+    --oro-brillante: #ffcc33;
+    --oro-suave: #d4af37;
+    --blanco-cristal: rgba(255, 255, 255, 0.9);
+    --sombra-amor: 0 10px 30px rgba(255, 0, 0, 0.3);
+}
+
+/* 1. Fondo y Atmósfera */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #2b0000 0%, #000 100%);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Estrellas con parpadeo */
+#stars-bg div {
+    animation: twinkle var(--d) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 2. El Corazón Central (Efecto Joya) */
+.main-heart {
+    position: relative;
+    width: clamp(300px, 85vw, 480px);
+    height: clamp(300px, 85vw, 480px);
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.6), rgba(200, 0, 0, 0.3));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* Forma de corazón perfecta */
+    clip-path: polygon(50% 15%, 80% 0%, 100% 20%, 100% 50%, 50% 95%, 0% 50%, 0% 20%, 20% 0%);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* Borde de oro simulado */
+    border: 3px solid var(--oro-suave);
+    box-shadow: 0 0 80px rgba(255, 0, 0, 0.4), inset 0 0 20px rgba(255, 204, 51, 0.3);
+    
+    animation: heartBeat 2.5s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); filter: brightness(1); }
+    5% { transform: scale(1.07); filter: brightness(1.2) drop-shadow(0 0 20px var(--pasion-primaria)); }
+    10% { transform: scale(1); filter: brightness(1); }
+    15% { transform: scale(1.04); filter: brightness(1.1); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* 3. Tipografía Romántica */
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    background: linear-gradient(to bottom, #fff 30%, var(--oro-brillante) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+}
+
+.date-text {
+    color: var(--oro-brillante);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    margin: 15px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.love-text {
+    font-family: 'Dancing Script', cursive;
+    color: #fff;
+    font-size: 2rem;
+    text-shadow: 0 0 10px var(--pasion-primaria);
+}
+
+/* 4. Marcos de Fotos (Estilo Galería de Arte) */
+.photo-frame {
+    background: #fff;
+    padding: 10px 10px 35px 10px;
+    border-radius: 2px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    border: 1px solid var(--oro-suave);
+    transition: all 0.5s ease;
+}
+
+.photo-frame::after {
+    content: '♥';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--pasion-primaria);
+    font-size: 1.2rem;
+}
+
+.photo-frame img {
+    width: 170px;
+    height: 200px;
+    object-fit: cover;
+    filter: sepia(20%) contrast(1.1);
+}
+
+/* 5. Mensajes (Burbujas de Amor) */
+.msg-bubble {
+    background: linear-gradient(45deg, var(--pasion-oscura), var(--pasion-primaria));
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: 1px solid var(--oro-brillante);
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+    letter-spacing: 1px;
+}
+
+/* 6. Animación de caída fluida */
+.drop {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.drop:hover {
+    z-index: 5000 !important;
+    animation-play-state: paused !important;
+    transform: scale(1.6) rotate(0deg) !important;
+}
